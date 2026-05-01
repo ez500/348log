@@ -1,0 +1,70 @@
+<nav class="sidebar d-flex flex-column flex-shrink-0 position-fixed">
+    <button class="toggle-btn" onclick="toggleSidebar()">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <div class="current-project">
+        <a class="hide-on-collapse" href="/">
+            <h6>348log</h6>
+        </a>
+    </div>
+
+    <ul class="nav flex-column">
+{#        <li class="nav_item nav-item-fixed">#}
+{#             <form action="{% url 'search:results' %}" method="get" class="nav-link search-wrapper d-flex align-items-center">#}
+{#         <i class="fas fa-search me-2"></i>#}
+{#            <input#}
+{#                type="search"#}
+{#                name="q"#}
+{#                placeholder="Search Blogs..."#}
+{#                value="{{ request.GET.q|default_if_none:'' }}"#}
+{#                class="nav-search-input form-control form-control-sm"#}
+{#                autocomplete="off"#}
+{#            />#}
+{#         </form>#}
+{#        </li>#}
+        <li class="nav-item">
+            <a
+                    class="nav-link  {% if request.resolver_match.url_name == 'index' %}active{% endif %}"
+                    href="{% url 'blog:index' %}"
+            >
+                <i class="fas fa-chart-line"></i>
+                <span class="hide-on-collapse">Blog</span>
+            </a>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+            <a
+                    class="nav-link {% if request.resolver_match.url_name == 'user_profile' and request.resolver_match.kwargs.username == user.username %}active{% endif %}"
+                    href="{% url 'blog:user_profile' user.username %}"
+            >
+                <i class="fas fa-user"></i>
+                <span class="hide-on-collapse">Profile</span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+
+    <!-- Authentication Logic -->
+    <div class="mt-auto px-3 border-top pt-3">
+        {% if user.is_authenticated %}
+            <div class="mb-2 text-center text-truncate small">
+                <i class="fas fa-user"></i> {{ user.username }}
+            </div>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm w-100 mb-3">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary w-100 mb-2 btn-sm">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{% url 'blog:register' %}" class="btn btn-outline-primary w-100 mb-3 btn-sm">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        {% endif %}
+    </div>
+
+</nav>

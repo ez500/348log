@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center text-center">
+                    <div class="display-1 text-primary mb-3">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2 class="mb-1">{{ profile_user.username }}</h2>
+                    <p class="text-muted mb-0">Joined: {{ profile_user.date_joined|date:"F j, Y" }}</p>
+                    <p class="text-muted mt-2">Total Posts: {{ posts.count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User's Posts -->
+    <h4 class="mb-3">Posts by {{ profile_user.username }}</h4>
+    {% if posts %}
+        {% for post in posts %}
+            <div id="listView" class="card mb-5 border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="p-3 border-bottom position-relative">
+                        <div class="ms-3">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <h2 class="mb-0">
+                                    <a href="{% url 'blog:detail' post.pk %}" class="text-decoration-none text-dark stretched-link">{{ post.title }}</a>
+                                </h2>
+                                <h6 class="text-muted mb-0 position-relative" style="z-index: 2;">
+                                    {% if post.author %}By: <a href="{% url 'blog:user_profile' post.author.username %}" class="text-decoration-none">{{ post.author.username }}</a>{% else %}Anonymous{% endif %}
+                                </h6>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mb-3 text-muted">
+                                {{ post.description|truncatechars:150 }}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                                <div class="text-primary small position-relative" style="z-index: 2;">
+                                    <i class="fas fa-thumbs-up"></i> {{ post.likes_count }} Likes
+                                </div>
+                                <div class="text-muted small">
+                                    Created: {{ post.created_at|date:"F j, Y, g:i a" }} &bull; Updated: {{ post.updated_at|date:"F j, Y, g:i a" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">This user hasn't created any posts yet.</div>
+    {% endif %}
+</div>
+{% endblock %}
